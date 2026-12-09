@@ -13,5 +13,13 @@ resource "aws_ebs_snapshot_copy" "ebs_snapshot_copies" {
   tags                        = each.value.tags
   tags_all                    = each.value.tags_all
   temporary_restore_days      = each.value.temporary_restore_days
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

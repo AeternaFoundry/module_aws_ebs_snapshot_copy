@@ -15,6 +15,9 @@ Optional:
     - tags
     - tags_all
     - temporary_restore_days
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -30,6 +33,10 @@ EOT
     tags                        = optional(map(string))
     tags_all                    = optional(map(string))
     temporary_restore_days      = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
